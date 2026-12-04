@@ -2,6 +2,12 @@
 
 The button on pin 12 toggles the Arduino Uno’s built-in LED on pin 13. The LED starts on, and each press flips it once.
 
+## Schematic
+
+![Arduino Uno wiring with a push-button from 5 V to D12 and a 10 kΩ pull-down resistor from D12 to GND](schematic.svg)
+
+The schematic follows the wiring in [diagram.json](diagram.json). The LED is built into the Uno, so it needs no external wiring.
+
 ## Why debounce a button?
 
 When a mechanical button is pressed or released, its contacts can bounce for a few milliseconds. During that time, the Arduino can read several changes between HIGH and LOW from a single press. If the sketch toggled the LED on every change to HIGH, one press could flip it twice and leave it where it started.
